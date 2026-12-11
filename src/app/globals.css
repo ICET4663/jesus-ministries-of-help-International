@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+@theme {
+  --color-wine-950: #1f070c;
+  --color-wine-900: #2e0a12;
+  --color-wine-800: #45101c;
+  --color-wine-700: #5c1424;
+  --color-wine-600: #74192e;
+  --color-wine-500: #8f2139;
+  --color-wine-100: #f6e7ea;
+
+  --color-gold-700: #8a6a1f;
+  --color-gold-600: #a7832c;
+  --color-gold-500: #c9a24a;
+  --color-gold-400: #d8b866;
+  --color-gold-300: #e8d29a;
+  --color-gold-100: #f8efd6;
+
+  --color-cream-50: #fffdf8;
+  --color-cream-100: #faf5ec;
+  --color-cream-200: #f2e9d8;
+
+  --color-ink-900: #171214;
+  --color-ink-700: #3b3235;
+  --color-ink-500: #6b6064;
+
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-heading), Georgia, "Times New Roman", serif;
+
+  --shadow-soft: 0 10px 30px -12px rgb(46 10 18 / 0.25);
+  --shadow-glow: 0 0 0 1px rgb(201 162 74 / 0.35), 0 18px 40px -18px rgb(201 162 74 / 0.45);
+}
+
+@layer base {
+  html {
+    /* Slightly larger base size for comfortable reading at every age. */
+    font-size: 17px;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (min-width: 768px) {
+    html { font-size: 18px; }
+  }
+  body {
+    @apply bg-cream-100 font-sans text-ink-900 antialiased;
+    overflow-x: clip;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display text-wine-900;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  ::selection { @apply bg-gold-300 text-wine-950; }
+  :focus-visible {
+    outline: 3px solid var(--color-gold-500);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+}
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-semibold
+    transition duration-200 disabled:cursor-not-allowed disabled:opacity-60;
+}
+@utility btn-gold {
+  @apply btn bg-gold-500 text-wine-950 shadow-soft hover:bg-gold-400;
+}
+@utility btn-wine {
+  @apply btn bg-wine-700 text-cream-50 shadow-soft hover:bg-wine-600;
+}
+@utility btn-outline-light {
+  @apply btn border border-cream-50/60 text-cream-50 hover:border-gold-400 hover:bg-cream-50/10 hover:text-gold-300;
+}
+@utility btn-outline {
+  @apply btn border border-wine-700/30 text-wine-800 hover:border-wine-700 hover:bg-wine-100;
+}
+@utility eyebrow {
+  @apply text-sm font-semibold tracking-[0.22em] text-gold-600 uppercase;
+}
+@utility card {
+  @apply rounded-2xl border border-wine-900/8 bg-cream-50 shadow-soft;
+}
+@utility field-label {
+  @apply mb-1.5 block text-base font-semibold text-ink-900;
+}
+@utility field {
+  @apply block w-full rounded-xl border border-ink-500/30 bg-white px-4 py-3 text-base text-ink-900
+    placeholder:text-ink-500/70 focus:border-gold-500 focus:ring-2 focus:ring-gold-400/40 focus:outline-none;
+}
+@utility prose-church {
+  @apply space-y-4 text-lg leading-relaxed text-ink-700;
+}
+@utility gold-rule {
+  @apply h-px w-24 bg-linear-to-r from-transparent via-gold-500 to-transparent;
+}
+@utility bg-sanctuary {
+  background:
+    radial-gradient(ellipse 60% 45% at 50% 0%, rgb(232 210 154 / 0.28), transparent 70%),
+    radial-gradient(ellipse 80% 60% at 50% 110%, rgb(143 33 57 / 0.55), transparent 70%),
+    linear-gradient(160deg, var(--color-wine-950), var(--color-wine-800) 55%, var(--color-wine-900));
+}
+@utility light-rays {
+  background: conic-gradient(from 180deg at 50% -10%,
+    transparent 0deg, rgb(232 210 154 / 0.10) 8deg, transparent 16deg,
+    transparent 24deg, rgb(232 210 154 / 0.08) 30deg, transparent 38deg,
+    transparent 322deg, rgb(232 210 154 / 0.08) 330deg, transparent 338deg,
+    transparent 344deg, rgb(232 210 154 / 0.10) 352deg, transparent 360deg);
+}
+
+/* ---------------------------------------------------------------------
+   Animations (CSS only: content is visible even before JavaScript loads)
+   --------------------------------------------------------------------- */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero: plays once on page load. */
+  .hero-in { animation: rise-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .hero-in-2 { animation-delay: 0.12s; }
+  .hero-in-3 { animation-delay: 0.24s; }
+  .hero-in-4 { animation-delay: 0.36s; }
+
+  /* Sections: fade in as they scroll into view, where supported. */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
