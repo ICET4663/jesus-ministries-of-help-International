@@ -51,8 +51,8 @@ export const DEFAULT_SETTINGS: SiteSettings = {
 export const DEFAULT_LEADERS: Leader[] = [
   {
     id: "default-pastor-in-charge",
-    name: "Pastor in Charge",
-    title: "Jesus Ministries of Help International",
+    name: "Pastor Bola Elemide",
+    title: "Pastor in Charge, Jesus Ministries of Help International",
     bio: null,
     photo_url: "/images/pastor-in-charge.jpg",
   },

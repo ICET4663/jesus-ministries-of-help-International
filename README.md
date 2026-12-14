@@ -161,12 +161,11 @@ The brief asked that nothing be invented, so the site shows clear placeholders u
 - Logo (a gold-cross emblem is used for now) and a home page background photo
 - The 2026 Convention flyer image (Events → the convention → *Event flyer*)
 - Service days and times
-- Church history, vision, mission, core values and statement of faith
+- Church history, core values and statement of faith (the vision and mission are taken from the church's printed materials)
 - Leadership names, titles, photos and the leadership welcome message
-- Ministry details (all seven are marked unconfirmed)
+- Leaders and meeting times for each ministry (the ministry list comes from the church's "Our Activities"; the one-line descriptions are drafts)
 - Verified bank account details for giving
 - The exact YouTube channel link (the site currently opens a YouTube search for "Jesus Ministries of Help"), any other social media links, and a church email address
-- The Pastor in Charge's full name and title (the photo is already on the site, labelled "Pastor in Charge" for now)
 - **WhatsApp number:** set to **0806 086 0446** (the first RSVP number). Please confirm that this number uses WhatsApp, or change it under Church information.
 
 ## Security and privacy
