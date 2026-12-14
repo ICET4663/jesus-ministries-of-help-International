@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { BookOpen, Eye, Target, UserRound } from "lucide-react";
+import Link from "next/link";
+import { BookOpen, Eye, HandHeart, Music, Target, UserRound } from "lucide-react";
 import { Reveal } from "@/components/site/reveal";
 import { PageHero, Placeholder, RichText, SectionHeading } from "@/components/site/ui";
 import { getLeaders, getSettings } from "@/lib/data";
-import { PLACEHOLDER } from "@/lib/defaults";
+import { ANTHEM, HELP_GROUP_CLOSING, HELP_GROUP_REASONS, PLACEHOLDER } from "@/lib/defaults";
 
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Learn about Jesus Ministries of Help International (House of Help): our history, vision, mission, core values, statement of faith and leadership.",
+    "Learn about Jesus Ministries of Help International (House of Help): our history, vision, mission, Help groups, anthem, statement of faith and leadership.",
   alternates: { canonical: "/about" },
 };
 
@@ -51,8 +52,37 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      {/* Core values */}
+      {/* Join a Help group */}
       <section className="py-20 sm:py-24">
+        <div className="container-page max-w-5xl">
+          <SectionHeading
+            eyebrow="Get Involved"
+            title="Join a Help Group"
+            description="When you become a Helper, you can:"
+          />
+          <div className="grid gap-6 sm:grid-cols-2">
+            {HELP_GROUP_REASONS.map((reason, i) => (
+              <Reveal key={reason} delay={(i % 2) * 0.05}>
+                <div className="card flex h-full gap-4 p-6">
+                  <HandHeart className="mt-1 size-6 shrink-0 text-gold-600" aria-hidden />
+                  <p className="text-base text-ink-700">{reason}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+          <p className="mx-auto mt-10 max-w-3xl text-center font-display text-2xl text-wine-800 italic">
+            {HELP_GROUP_CLOSING}
+          </p>
+          <div className="mt-8 flex justify-center">
+            <Link href="/contact" className="btn-wine">
+              Join a Help Group
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Core values */}
+      <section className="bg-cream-200/60 py-20 sm:py-24">
         <div className="container-page">
           <SectionHeading eyebrow="What We Hold Dear" title="Core Values" />
           {s.core_values.length > 0 ? (
@@ -89,8 +119,22 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      {/* Leadership */}
+      {/* Anthem */}
       <section className="py-20 sm:py-24">
+        <div className="container-page max-w-3xl text-center">
+          <SectionHeading eyebrow="Our Anthem" title="Thy Throne, O God" />
+          <Reveal>
+            <Music className="mx-auto mb-6 size-8 text-gold-600" aria-hidden />
+            <blockquote className="font-display text-2xl leading-relaxed text-ink-900 italic sm:text-3xl">
+              &ldquo;{ANTHEM.text}&rdquo;
+            </blockquote>
+            <p className="mt-6 font-semibold text-gold-700">{ANTHEM.reference}</p>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Leadership */}
+      <section className="bg-cream-200/60 py-20 sm:py-24">
         <div className="container-page">
           <SectionHeading eyebrow="Leadership" title="Ministry Leadership" />
           {leaders.length > 0 ? (
@@ -123,7 +167,7 @@ export default async function AboutPage() {
       </section>
 
       {/* Welcome message */}
-      <section className="bg-cream-200/60 py-20 sm:py-24">
+      <section className="py-20 sm:py-24">
         <div className="container-page max-w-3xl text-center">
           <SectionHeading eyebrow="A Word of Welcome" title={s.welcome_title ?? "Welcome from our Leadership"} />
           {s.welcome_message ? (

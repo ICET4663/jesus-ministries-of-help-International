@@ -44,14 +44,25 @@ values (
 )
 on conflict (slug) do nothing;
 
--- Proposed ministry areas from the brief. They are marked unconfirmed, so
--- the website shows "details coming soon" until the church confirms them.
-insert into public.ministries (slug, name, sort_order, confirmed, published) values
-  ('prayer', 'Prayer Ministry', 1, false, true),
-  ('evangelism-outreach', 'Evangelism and Outreach', 2, false, true),
-  ('worship-praise', 'Worship and Praise', 3, false, true),
-  ('youth', 'Youth Ministry', 4, false, true),
-  ('children', 'Children Ministry', 5, false, true),
-  ('discipleship', 'Discipleship and Bible Teaching', 6, false, true),
-  ('welfare', 'Welfare and Community Support', 7, false, true)
+-- "Our Activities" from the church's printed materials. The one-line
+-- summaries are drafts; staff can edit them under Admin -> Ministries.
+-- Keep in step with SAMPLE_MINISTRIES in src/lib/defaults.ts.
+insert into public.ministries (slug, name, summary, sort_order, confirmed, published) values
+  ('conventions', 'Conventions', 'Annual conventions and special meetings where we gather to seek God, hear His Word and experience His power.', 1, true, true),
+  ('chapters-prayer-help', 'Chapters & Prayer Help', 'Local Help groups that meet to pray, fellowship and encourage one another through the ups and downs of life.', 2, true, true),
+  ('publications', 'Publications', 'Literature that carries the Word of God and the message of the ministry to people near and far.', 3, true, true),
+  ('television-help', 'Television Help', 'Reaching homes with the Gospel of Jesus Christ through television.', 4, true, true),
+  ('radio-help', 'Radio Help', 'Taking the Word of God to listeners everywhere through radio broadcasts.', 5, true, true),
+  ('stewardship-help', 'Stewardship Help', 'Supporting the work of the ministry through faithful giving and service.', 6, true, true),
+  ('outreach-help', 'Outreach Help', 'Taking the love of God into communities to win the lost to Jesus.', 7, true, true),
+  ('counselling-help', 'Counselling Help', 'Biblical counsel and support for individuals, families and marriages.', 8, true, true),
+  ('healing-help', 'Healing Help', 'Prayer and ministry for the sick, believing God for healed bodies.', 9, true, true),
+  ('miracle-help', 'Miracle Help', 'Believing God together for His miraculous intervention in every area of life.', 10, true, true)
 on conflict (slug) do nothing;
+
+-- Hide the placeholder ministry areas an earlier version of this file added,
+-- but only those nobody has filled in or confirmed in the dashboard.
+update public.ministries set published = false
+where slug in ('prayer', 'evangelism-outreach', 'worship-praise', 'youth',
+               'children', 'discipleship', 'welfare')
+  and confirmed = false and summary is null and description is null;

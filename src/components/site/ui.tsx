@@ -81,7 +81,12 @@ export function EmptyState({ title, children, icon }: { title: string; children?
   );
 }
 
-/** Paragraphs from plain text with blank-line breaks. */
+const BULLET = /^\s*[-•*]\s+/;
+
+/**
+ * Paragraphs from plain text with blank-line breaks. A block whose lines all
+ * start with "-" or "•" is shown as a bulleted list.
+ */
 export function RichText({ text, className }: { text: string; className?: string }) {
   return (
     <div className={cn("prose-church", className)}>
@@ -89,11 +94,23 @@ export function RichText({ text, className }: { text: string; className?: string
         .split(/\n{2,}/)
         .map((p) => p.trim())
         .filter(Boolean)
-        .map((p, i) => (
-          <p key={i} className="whitespace-pre-line">
-            {p}
-          </p>
-        ))}
+        .map((p, i) => {
+          const lines = p.split("\n").filter((l) => l.trim());
+          if (lines.every((l) => BULLET.test(l))) {
+            return (
+              <ul key={i} className="list-disc space-y-2 pl-6 marker:text-gold-600">
+                {lines.map((l, j) => (
+                  <li key={j}>{l.replace(BULLET, "")}</li>
+                ))}
+              </ul>
+            );
+          }
+          return (
+            <p key={i} className="whitespace-pre-line">
+              {p}
+            </p>
+          );
+        })}
     </div>
   );
 }

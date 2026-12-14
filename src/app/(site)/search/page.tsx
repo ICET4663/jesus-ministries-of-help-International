@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 const PAGES = [
-  { title: "About Us", href: "/about", text: "history vision mission core values statement of faith leadership welcome" },
+  { title: "About Us", href: "/about", text: "history vision mission help group get involved join anthem psalm 45 core values statement of faith leadership welcome" },
   { title: "Plan Your Visit", href: "/plan-your-visit", text: "service times what to expect first visit directions location" },
   { title: "Prayer Request", href: "/prayer", text: "prayer request pray confidential help" },
   { title: "Give", href: "/give", text: "give giving tithes offerings donations bank transfer support" },
